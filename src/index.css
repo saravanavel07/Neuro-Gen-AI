@@ -68,45 +68,21 @@ pre,
 }
 
 @keyframes ngParticleDrift {
-  0% {
-    transform: translate3d(0px, 0px, 0);
-    opacity: 0.16;
-  }
-  25% {
-    transform: translate3d(14px, -22px, 0);
-    opacity: 0.42;
-  }
-  50% {
-    transform: translate3d(-10px, -44px, 0);
-    opacity: 0.25;
-  }
-  75% {
-    transform: translate3d(18px, -20px, 0);
-    opacity: 0.38;
-  }
-  100% {
-    transform: translate3d(0px, 0px, 0);
-    opacity: 0.16;
-  }
+  0% { transform: translate3d(0, 0, 0); opacity: 0.16; }
+  25% { transform: translate3d(14px, -22px, 0); opacity: 0.42; }
+  50% { transform: translate3d(-10px, -44px, 0); opacity: 0.25; }
+  75% { transform: translate3d(18px, -20px, 0); opacity: 0.38; }
+  100% { transform: translate3d(0, 0, 0); opacity: 0.16; }
 }
 
 @keyframes ngHelixSway {
-  0%,
-  100% {
-    transform: scaleX(1);
-  }
-  50% {
-    transform: scaleX(0.91);
-  }
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.91); }
 }
 
 @keyframes ngSweep {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
-  }
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
 }
 
 .ng-pulse-line {
@@ -118,6 +94,71 @@ pre,
   border-radius: 2px;
 }
 
+/* Animated, branded technology showcase */
+.ng-tech-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(4rem, 8vw, 7rem) clamp(1.25rem, 5vw, 5rem);
+  border-top: 1px solid rgba(56, 166, 106, 0.2);
+  background: radial-gradient(ellipse at 50% 0%, rgba(18, 61, 43, 0.48), transparent 58%), #090d0b;
+}
+
+.ng-tech-section::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  opacity: 0.22;
+  background-image: linear-gradient(rgba(67, 117, 86, 0.16) 1px, transparent 1px), linear-gradient(90deg, rgba(67, 117, 86, 0.16) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, black, transparent 95%);
+}
+
+.ng-tech-content { position: relative; z-index: 1; width: min(1180px, 100%); margin: 0 auto; }
+.ng-tech-heading { max-width: 720px; margin: 0 auto 3rem; text-align: center; }
+.ng-tech-eyebrow { display: flex; align-items: center; justify-content: center; gap: 9px; color: #8db99b; font: 500 10px/1.5 "JetBrains Mono", monospace; letter-spacing: 0.13em; }
+.ng-tech-eyebrow > span, .ng-tech-status-dot { width: 7px; height: 7px; border-radius: 50%; background: #38a66a; box-shadow: 0 0 12px #38a66a; }
+.ng-tech-heading h2 { margin: 15px 0 10px; color: #f5faf6; font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.15; }
+.ng-tech-heading h2 span { color: #63c98b; }
+.ng-tech-heading p { margin: 0; color: #a5b0a9; font-size: 14px; }
+.ng-tech-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.ng-tech-card {
+  position: relative;
+  display: flex;
+  min-height: 190px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 22px 14px 18px;
+  border: 1px solid rgba(107, 145, 119, 0.2);
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(20, 30, 24, 0.94), rgba(11, 17, 13, 0.95));
+  box-shadow: inset 0 1px rgba(255,255,255,0.025), 0 10px 35px rgba(0,0,0,0.14);
+  transition: border-color 240ms ease, transform 240ms ease, box-shadow 240ms ease;
+  animation: ngTechEnter 650ms both;
+  animation-delay: calc(var(--card-index) * 55ms);
+}
+.ng-tech-card::before { position: absolute; inset: -1px; border-radius: inherit; background: radial-gradient(circle at 50% 12%, color-mix(in srgb, var(--tech-color) 20%, transparent), transparent 60%); content: ""; opacity: 0.52; pointer-events: none; }
+.ng-tech-card:hover { z-index: 2; transform: translateY(-7px) scale(1.025); border-color: color-mix(in srgb, var(--tech-color) 65%, transparent); box-shadow: 0 14px 40px color-mix(in srgb, var(--tech-color) 13%, transparent); }
+.ng-tech-icon-wrap { position: relative; display: grid; width: 78px; height: 78px; place-items: center; margin-bottom: 12px; }
+.ng-tech-icon { position: relative; z-index: 1; display: block; width: 60px; height: 60px; object-fit: contain; filter: drop-shadow(0 0 13px color-mix(in srgb, var(--tech-color) 30%, transparent)); animation: ngTechFloat 4.5s ease-in-out infinite; animation-delay: calc(var(--card-index) * -0.23s); transition: transform 250ms ease, filter 250ms ease; }
+.ng-tech-card:hover .ng-tech-icon { transform: scale(1.2) rotate(-4deg); filter: drop-shadow(0 0 19px color-mix(in srgb, var(--tech-color) 58%, transparent)); }
+.ng-tech-icon-glow { position: absolute; inset: 12px; border-radius: 50%; background: var(--tech-color); filter: blur(23px); opacity: 0.11; }
+.ng-tech-name { position: relative; color: #edf4ef; font-size: 14px; font-weight: 600; }
+.ng-tech-category { position: relative; margin-top: 3px; color: #84948a; font-size: 11px; }
+.ng-tech-card-particle { position: absolute; top: 14px; right: 16px; width: 3px; height: 3px; border-radius: 50%; background: var(--tech-color); box-shadow: 0 0 9px var(--tech-color); animation: ngTechBlink 2.8s ease-in-out infinite; animation-delay: calc(var(--card-index) * -0.31s); }
+.ng-tech-particles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.ng-tech-particle { position: absolute; border-radius: 50%; background: #83dba1; box-shadow: 0 0 8px rgba(81, 212, 129, 0.7); opacity: 0; animation: ngTechParticle 10s linear infinite; }
+.ng-tech-footer { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 32px; color: #8fa197; font: 11px "JetBrains Mono", monospace; letter-spacing: 0.025em; }
+.ng-tech-status-dot { width: 6px; height: 6px; }
+
+@keyframes ngTechFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes ngTechBlink { 0%, 100% { opacity: 0.22; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.35); } }
+@keyframes ngTechParticle { 0% { transform: translate3d(0, 35px, 0); opacity: 0; } 15% { opacity: 0.62; } 85% { opacity: 0.32; } 100% { transform: translate3d(32px, -180px, 0); opacity: 0; } }
+@keyframes ngTechEnter { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
 .ng-reduced-motion *,
 .ng-reduced-motion *::before,
 .ng-reduced-motion *::after {
@@ -126,12 +167,17 @@ pre,
   transition-duration: 0.01ms !important;
 }
 
+@media (max-width: 760px) {
+  .ng-tech-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
+  .ng-tech-card { min-height: 165px; padding: 16px 8px; }
+  .ng-tech-icon-wrap { width: 66px; height: 66px; }
+  .ng-tech-icon { width: 52px; height: 52px; }
+  .ng-tech-name { font-size: 12px; }
+}
+@media (max-width: 460px) {
+  .ng-tech-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ng-tech-footer { font-size: 9px; }
+}
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }

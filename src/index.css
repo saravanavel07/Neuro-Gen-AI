@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+:root {
+  --ng-primary: #123d2b;
+  --ng-accent: #38a66a;
+  --ng-light: #8db99b;
+  --ng-bg: #0b0f0d;
+  --ng-surface: #121815;
+  --ng-border: #26362d;
+  --ng-text: #ffffff;
+  --ng-muted: #a5b0a9;
+}
+
+html,
+body {
+  background-color: #0b0f0d;
+  color: #ffffff;
+  font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: -0.015em;
+}
+
+.font-mono,
+code,
+pre,
+.tabular-nums {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.ng-scientific-bg {
+  background-color: #0b0f0d;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(18, 61, 43, 0.34) 0%, transparent 45%),
+    radial-gradient(circle at 84% 78%, rgba(56, 166, 106, 0.08) 0%, transparent 42%),
+    linear-gradient(to right, rgba(38, 54, 45, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(38, 54, 45, 0.22) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+  background-attachment: fixed;
+}
+
+.ng-surface {
+  background-color: #121815;
+  border: 1px solid #26362d;
+  border-radius: 10px;
+}
+
+.ng-surface-interactive {
+  background-color: #121815;
+  border: 1px solid #26362d;
+  border-radius: 10px;
+  transition: border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ng-surface-interactive:hover {
+  border-color: #38a66a;
+  transform: translateY(-1px);
+}
+
+@keyframes ngParticleDrift {
+  0% {
+    transform: translate3d(0px, 0px, 0);
+    opacity: 0.16;
+  }
+  25% {
+    transform: translate3d(14px, -22px, 0);
+    opacity: 0.42;
+  }
+  50% {
+    transform: translate3d(-10px, -44px, 0);
+    opacity: 0.25;
+  }
+  75% {
+    transform: translate3d(18px, -20px, 0);
+    opacity: 0.38;
+  }
+  100% {
+    transform: translate3d(0px, 0px, 0);
+    opacity: 0.16;
+  }
+}
+
+@keyframes ngHelixSway {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.91);
+  }
+}
+
+@keyframes ngSweep {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.ng-pulse-line {
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent 0%, #123d2b 25%, #38a66a 50%, #8db99b 65%, transparent 100%);
+  background-size: 200% 100%;
+  animation: ngSweep 3.2s linear infinite;
+  border-radius: 2px;
+}
+
+.ng-reduced-motion *,
+.ng-reduced-motion *::before,
+.ng-reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

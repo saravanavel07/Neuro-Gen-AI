@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" fill="none">
+  <rect width="120" height="120" rx="20" fill="#0B0F0D"/>
+  <rect x="1.5" y="1.5" width="117" height="117" rx="18.5" stroke="#26362D" stroke-width="1.5"/>
+  <!-- Subtle scientific grid -->
+  <path d="M30 12V108M60 12V108M90 12V108M12 30H108M12 60H108M12 90H108" stroke="#123D2B" stroke-width="0.6" opacity="0.45"/>
+  <!-- Base-pair rungs -->
+  <line x1="40" y1="26" x2="80" y2="26" stroke="#8DB99B" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
+  <line x1="44" y1="40" x2="76" y2="40" stroke="#38A66A" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+  <line x1="44" y1="80" x2="76" y2="80" stroke="#38A66A" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+  <line x1="40" y1="94" x2="80" y2="94" stroke="#8DB99B" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
+  <!-- Helix Strand A -->
+  <path d="M38 18 C38 36, 82 44, 82 60 C82 76, 38 84, 38 102" stroke="#38A66A" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- Helix Strand B -->
+  <path d="M82 18 C82 36, 38 44, 38 60 C38 76, 82 84, 82 102" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" opacity="0.92"/>
+  <!-- Neural-symbolic junction nodes -->
+  <circle cx="38" cy="26" r="4" fill="#38A66A" stroke="#0B0F0D" stroke-width="1.5"/>
+  <circle cx="82" cy="26" r="4" fill="#FFFFFF" stroke="#0B0F0D" stroke-width="1.5"/>
+  <circle cx="60" cy="60" r="5" fill="#123D2B" stroke="#8DB99B" stroke-width="2"/>
+  <circle cx="38" cy="94" r="4" fill="#FFFFFF" stroke="#0B0F0D" stroke-width="1.5"/>
+  <circle cx="82" cy="94" r="4" fill="#38A66A" stroke="#0B0F0D" stroke-width="1.5"/>
+</svg>

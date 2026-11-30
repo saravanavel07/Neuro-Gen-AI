@@ -1,0 +1,6 @@
+{
+  "name": "neuro.gen",
+  "description": "Neuro-Symbolic Intelligence Platform combining neural network learning, symbolic logic, knowledge graphs, and explainable reasoning in Python.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

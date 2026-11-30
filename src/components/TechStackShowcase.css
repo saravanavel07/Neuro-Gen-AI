@@ -1,0 +1,46 @@
+/* Tech showcase refinements: larger logos and a gently animated particle atmosphere. */
+.ng-tech-section {
+  min-height: 580px;
+  padding-top: clamp(4.5rem, 9vw, 7.5rem);
+  padding-bottom: clamp(4.5rem, 9vw, 7.5rem);
+}
+
+.ng-tech-card {
+  min-height: 212px;
+  backdrop-filter: blur(8px);
+}
+
+.ng-tech-icon-wrap {
+  width: 96px;
+  height: 96px;
+  margin-bottom: 10px;
+}
+
+.ng-tech-icon {
+  width: 72px;
+  height: 72px;
+}
+
+.ng-tech-particle {
+  will-change: transform, opacity;
+}
+
+@media (max-width: 760px) {
+  .ng-tech-card { min-height: 184px; }
+  .ng-tech-icon-wrap { width: 82px; height: 82px; }
+  .ng-tech-icon { width: 62px; height: 62px; }
+}
+
+@media (max-width: 460px) {
+  .ng-tech-card { min-height: 172px; }
+  .ng-tech-icon-wrap { width: 74px; height: 74px; }
+  .ng-tech-icon { width: 56px; height: 56px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ng-tech-particle,
+  .ng-tech-icon,
+  .ng-tech-card-particle {
+    animation: none !important;
+  }
+}

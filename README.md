@@ -10,7 +10,8 @@
 - Explore datasets, experiments, model metrics, predictions, and decision explanations.
 - Inspect an interactive knowledge graph and neural-symbolic topology.
 - Use the API playground and Python API service for local integration.
-- View an animated technology showcase with original brand-mark icons, floating logos, and a subtle particle field. Animations honor the operating-system reduced-motion preference.
+- Explore the live technology showcase: 48 tiny drifting particles, softly floating original brand-logo images, ambient logo glows, and animated cards.
+- Responsive medium-to-large technology logos, with reduced-motion support for accessibility.
 
 ## Technology Stack
 
@@ -21,9 +22,9 @@
 | Application and API | Streamlit, FastAPI, Uvicorn |
 | Persistence | SQLite |
 | AI integration | Google Gemini API (`@google/genai`) |
-| Visual design | CSS animations, Simple Icons brand marks, responsive layouts |
+| Visual design | CSS animations, Simple Icons brand-logo SVGs, responsive layouts |
 
-The technology showcase uses the Simple Icons CDN for recognizable brand-logo SVGs. An internet connection is needed to load those external images; all app functionality and animations remain local if the icons cannot be reached.
+The showcase uses original brand-mark SVG images from the Simple Icons CDN. Internet access is needed to load these logo images. The particle effects and CSS animations are rendered locally in the browser. The repository's application components remain usable if the external icon CDN is unavailable.
 
 ## Architecture
 
@@ -58,7 +59,7 @@ The frontend is served by the TypeScript server during development. Python engin
 ├── modules/             # Streamlit workspace pages
 ├── src/
 │   ├── App.tsx           # React workspace and navigation
-│   ├── components/       # Visualizations, workspace pages, tech showcase
+│   ├── components/       # Visualizations, pages, and animated tech showcase
 │   └── index.css         # Theme and animation styles
 ├── tests/                # Python tests
 ├── visualizations/       # Python chart and particle visualizations
@@ -140,7 +141,7 @@ pytest -v
 
 ## Motion and accessibility
 
-The logo and particle animations are decorative. The technology logos include accessible names, the showcase adapts to narrow screens, and animations are reduced when `prefers-reduced-motion` is enabled. Users who prefer reduced motion can disable animation in their operating-system or browser accessibility settings.
+The technology logos float gently and glow, the cards animate into view and respond to hover, and the particle field drifts continuously behind the showcase. These effects are decorative. Technology logos include accessible names, the showcase adapts to narrow screens, and animations are reduced when `prefers-reduced-motion` is enabled. External logo images are provided by Simple Icons; particle animations do not depend on that CDN.
 
 ## License
 

@@ -1,4 +1,5 @@
 import React from "react";
+import "./TechStackShowcase.css";
 
 const TECHNOLOGIES = [
   { name: "Python", category: "Core language", icon: "python", color: "3776AB" },
@@ -15,11 +16,12 @@ const TECHNOLOGIES = [
   { name: "GitHub", category: "Source control", icon: "github", color: "FFFFFF" },
 ];
 
-const PARTICLES = Array.from({ length: 28 }, (_, index) => ({
+// Deterministic positions avoid random layout shifts while keeping the particle field lively.
+const PARTICLES = Array.from({ length: 48 }, (_, index) => ({
   left: `${(index * 37 + 11) % 100}%`,
   top: `${(index * 61 + 7) % 100}%`,
-  delay: `${-((index * 0.43) % 9)}s`,
-  duration: `${7 + ((index * 13) % 8)}s`,
+  delay: `${-((index * 0.43) % 12)}s`,
+  duration: `${8 + ((index * 13) % 10)}s`,
   size: `${2 + (index % 3)}px`,
 }));
 
@@ -59,7 +61,7 @@ export default function TechStackShowcase() {
                 <img
                   className="ng-tech-icon"
                   src={`https://cdn.simpleicons.org/${technology.icon}/${technology.color}`}
-                  alt={`${technology.name} logo`}
+                  alt={`${technology.name} original logo`}
                   loading="lazy"
                   decoding="async"
                 />
